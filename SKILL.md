@@ -7,8 +7,6 @@ description: Web Testing Toolkit — 网页测试技能，支持 Smoke Test、�
 
 网页测试综合解决方案，涵盖功能测试、视觉回归、访问性检查。
 
-> ⚠️ **重大更新（2026-04-12）**：web-tt 已升级为 Playwright 原生测试工具箱，所有 spec 从注释骨架升级为真实可执行测试。
-
 ## 🏗️ 三层测试架构（推荐）
 
 ```
@@ -389,7 +387,6 @@ npx playwright screenshot --viewport 1920,1080 <url> desktop.png
 ```
 
 优势：无需启动测试runner，一行命令完成截图，可混入shell脚本。
-
 
 ### Playwright CLI pdf（保存为PDF）
 

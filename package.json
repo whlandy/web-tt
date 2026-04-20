@@ -1,0 +1,24 @@
+{
+  "name": "web-tt",
+  "version": "1.0.0",
+  "description": "Web Testing Toolkit — OpenClaw's standardized web testing solution",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test specs/smoke.spec.ts",
+    "test:api": "playwright test specs/api.spec.ts",
+    "test:visual": "playwright test specs/visual.spec.ts",
+    "test:a11y": "playwright test specs/a11y.spec.ts",
+    "test:interaction": "playwright test specs/interaction.spec.ts",
+    "test:all": "playwright test",
+    "codegen": "playwright codegen",
+    "show-report": "playwright show-report",
+    "update-snapshots": "playwright test --update-snapshots",
+    "install": "playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.58.0"
+  }
+}

@@ -7,7 +7,7 @@ description: Web Testing Toolkit — 网页测试技能，支持 Smoke Test、�
 
 网页测试综合解决方案，涵盖功能测试、视觉回归、访问性检查。
 
-## 🏗️ 三层测试架构（推荐）
+## 🏗️ 四层测试架构（推荐）
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -25,6 +25,11 @@ description: Web Testing Toolkit — 网页测试技能，支持 Smoke Test、�
 │  用途：不稳定 selector、复杂流程、探索性测试         │
 │  优势：AI 自动理解页面，无需维护 selector            │
 │  劣势：速度慢、有费用、不可精确断言                   │
+├─────────────────────────────────────────────────────┤
+│  Layer 4: browser-use Agent（AI 驱动自动化）⭐       │
+│  用途：复杂端到端任务、复杂表单、多页面流程          │
+│  优势：自然语言任务、浏览器操作自动完成              │
+│  劣势：需要 AI API key、速度慢                     │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -32,6 +37,7 @@ description: Web Testing Toolkit — 网页测试技能，支持 Smoke Test、�
 - 需要 CI/CD 精确测试 → Playwright（`npx playwright test`）
 - 需要快速探索/截图 → OpenClaw browser（`browser navigate ...`）
 - selector 不稳定/频繁变动 → Midscene aiAct
+- 复杂多步骤任务（如"帮我填这个表格"）→ browser-use Agent
 
 ## 🚀 快速开始
 
@@ -226,6 +232,89 @@ browser evaluate "window.__AXE_RESULTS"
 - 所有 img 有 alt 属性
 - 表单输入有 label 关联
 - 键盘可完整导航
+
+---
+
+## Layer 4: browser-use Agent（AI 驱动自动化）
+
+[browser-use](https://github.com/browser-use/browser-use) 是 AI 驱动的浏览器自动化库。用自然语言描述任务，Agent 自动完成浏览器操作。
+
+### 安装
+
+```bash
+# 方法 1: uv（推荐，Python >= 3.11）
+uv init && uv add browser-use
+uvx browser-use install  # 安装 Chromium
+
+# 方法 2: pip
+pip install browser-use
+```
+
+### 使用方式
+
+**Python API（推荐）：**
+```python
+import asyncio
+from browser_use import Agent, Browser, ChatBrowserUse
+
+async def main():
+    browser = Browser()
+    agent = Agent(
+        task="Go to Google and search for AI news",
+        llm=ChatBrowserUse(),  # 需要 BROWSER_USE_API_KEY
+        browser=browser,
+    )
+    result = await agent.run()
+    print(result)
+    await browser.close()
+
+asyncio.run(main())
+```
+
+**命令行工具（已安装）：**
+```bash
+# 使用 browser-use Agent 执行任务
+uvx browser-use "帮我填这个表格: https://example.com/form"
+
+# 安装浏览器
+uvx browser-use install
+```
+
+### 快速开始
+
+```bash
+# 1. 安装
+pip install browser-use
+
+# 2. 设置 API key（可选，用云端）
+export BROWSER_USE_API_KEY=your-key
+
+# 3. 运行任务
+python3 scripts/browser-use-agent.py "Go to GitHub and find the star count of browser-use"
+```
+
+### 使用场景
+
+| 场景 | 方法 |
+|------|------|
+| 复杂表单填写（多页面） | browser-use Agent |
+| 数据采集（无固定结构） | browser-use Agent |
+| 端到端用户流程 | browser-use Agent |
+| 精确断言的测试 | Playwright（Layer 2）|
+| 快速截图/探索 | OpenClaw browser（Layer 1）|
+
+### scripts/browser-use-agent.py
+
+已集成在 web-tt 的 `scripts/` 目录中：
+
+```bash
+python3 scripts/browser-use-agent.py "Go to Google and search for AI"
+```
+
+查看脚本内容：
+```bash
+cat scripts/browser-use-agent.py
+```
 
 ---
 

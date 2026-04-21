@@ -494,13 +494,3 @@ npx playwright codegen <url>
 npx playwright codegen --target=python <url>  # 生成Python版本
 ```
 
-优势：零成本生成Page Object骨架代码，快速启动新页面测试。结合 `pages/` 目录规范后可直接粘贴为 Page Object 源文件。
-
-### Playwright CLI show-trace（trace 可视化）
-
-```bash
-npx playwright show-trace <trace.zip>
-# 打开 trace viewer UI，回放每一步操作、网络请求、console日志
-```
-
-结合 Playwright 测试的 `trace: { snapshots: true }` 配置，在测试失败时自动生成 `.zip` 文件供调试分析。
